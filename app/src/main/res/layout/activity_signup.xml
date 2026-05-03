@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_height="match_parent"
+    android:layout_width="match_parent"
+    android:orientation="vertical"
+    android:background="@color/black"
+    >
+
+    <TextView
+        android:text="Welcome to NoshNow"
+        android:textColor="@color/white"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textSize="32sp"
+        android:textStyle="bold|italic"
+        android:layout_marginTop="10dp"
+        android:layout_gravity="center"
+        />
+    <TextView
+        android:text="Signup"
+        android:textColor="@color/white"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textSize="28sp"
+        android:textStyle="bold"
+        android:layout_marginTop="80dp"
+        android:layout_gravity="center"
+        />
+
+    <EditText
+        android:id="@+id/signupfirstname"
+        android:layout_height="50dp"
+        android:layout_width="300dp"
+        android:layout_gravity="center"
+        android:layout_marginTop="20dp"
+        android:background="@color/white"
+        android:padding="10dp"
+        android:hint="Enter your first name "
+        android:textColor="@color/black"/>
+    <EditText
+        android:id="@+id/signuplastname"
+        android:layout_height="50dp"
+        android:layout_width="300dp"
+        android:layout_gravity="center"
+        android:layout_marginTop="20dp"
+        android:background="@color/white"
+        android:padding="10dp"
+        android:hint="Enter your last name "
+        android:textColor="@color/black"/>
+    <EditText
+        android:id="@+id/signupphone"
+        android:layout_height="50dp"
+        android:layout_width="300dp"
+        android:layout_gravity="center"
+        android:layout_marginTop="20dp"
+        android:background="@color/white"
+        android:padding="10dp"
+        android:hint="Enter your phone number "
+        android:textColor="@color/black"/>
+
+
+    <Button
+        android:id="@+id/alreadyauserclick"
+        android:text="Signup"
+        android:layout_height="wrap_content"
+        android:layout_width="wrap_content"
+        android:layout_gravity="center"
+        android:layout_marginTop="20dp"/>
+
+    <Button
+        android:id="@+id/signuppress"
+        android:text="Already a User? Click here!"
+        android:layout_height="wrap_content"
+        android:layout_width="wrap_content"
+        android:layout_gravity="bottom|center"
+        android:layout_marginTop="200dp"/>
+    />
+</LinearLayout>
