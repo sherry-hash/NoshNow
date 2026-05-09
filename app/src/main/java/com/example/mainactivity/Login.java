@@ -1,24 +1,44 @@
-package com.example.mainactivity;
-
+package com.example.noshnow;
+import android.content.SharedPreferences;
+import android.content.Intent;
 import android.os.Bundle;
-
-import androidx.activity.EdgeToEdge;
+import android.widget.EditText;
+import android.widget.Button;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
+import android.widget.Toast;
 
-public class Login extends AppCompatActivity {
 
+//handling user login by saving the login credentials to shared preferences
+public class LoginActivity extends AppCompatActivity
+{
     @Override
-    protected void onCreate(Bundle savedInstanceState) {
+    protected void onCreate(Bundle savedInstanceState)
+    {
         super.onCreate(savedInstanceState);
-        EdgeToEdge.enable(this);
         setContentView(R.layout.activity_login);
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
-            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
-            return insets;
+        
+        EditText etphone = findViewById(R.id.loginphone);
+        Button btnlogin = findViewById(R.id.loginpress);
+        Button btngoto_signup = findViewById(R.id.newuserclickhere);
+        EditText etpassword= findViewById(R.id.loginpassword);
+
+        btnlogin.setOnClickListener(view -> {
+            String password = etpassword.getText().toString().trim();
+            String phone = etphone.getText().toString().trim();
+
+            if (password.isEmpty() || phone.isEmpty()) {
+                Toast.makeText(this, "Please fill all input fields", Toast.LENGTH_SHORT).show();
+                return;
+            }
+            SharedPreferences prefs = getSharedPreferences("NoshNow", MODE_PRIVATE);
+            SharedPreferences.Editor editor = prefs.edit();
+            editor.putString("UserPhone", phone); //saving both
+            editor.putString("UserPassword", password);
+            editor.commit();
+
+            //navigate to main
+            startActivity(new Intent(LoginActivity.this, MainActivity.class));
+            finish();
         });
     }
 }

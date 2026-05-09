@@ -1,5 +1,5 @@
-package com.example.mainactivity;
-//package com.example.noshnow;
+//package com.example.mainactivity;
+package com.example.noshnow;
 import android.content.Intent;
 
 import android.animation.ObjectAnimator;
