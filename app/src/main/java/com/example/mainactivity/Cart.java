@@ -41,7 +41,7 @@ public class CartActivity extends AppCompatActivity implements CartAdapter.OnBag
         button_placeorder.setOnClickListener(view -> openPaymentDialog());
     }
 
-    // Here, this gets called automatcically by CartAdapter whenever order quantity changes
+    //Here, this gets called automatcically by CartAdapter whenever order quantity changes
     @Override
     public void onBagChanged() {
         updateTotalLabel();
@@ -55,3 +55,59 @@ public class CartActivity extends AppCompatActivity implements CartAdapter.OnBag
     }
 
     // implementing custom payment dialogue ( for entering phone number )
+    private void openPaymentDialog() {
+        View dialogView = LayoutInflater.from(this).inflate(R.layout.payment_dialog, null);
+
+        AlertDialog.Builder builder = new AlertDialog.Builder(this)
+                .setTitle("Complete Payment")
+                .setView(dialogView);
+        AlertDialog dialog = builder.create();
+
+        EditText paymentphone = dialogView.findViewById(R.id.paymentdialogue_phonenumber);
+        Button btnCancel = dialogView.findViewById(R.id.cancel_payment);
+        Button btnPay = dialogView.findViewById(R.id.payment);
+
+        //phone to spref
+        SharedPreferences prefs = getSharedPreferences("NoshNow", MODE_PRIVATE);
+        paymentphone.setText(prefs.getString("user_phone", ""));
+
+        btnPay.setOnClickListener(v -> {
+            String phone = paymentphone.getText().toString().trim();
+
+            if (phone.isEmpty())
+            {
+                Toast.makeText(this, "Please Enter your phone number", Toast.LENGTH_SHORT).show();
+                return;
+            }
+
+            // Building order summary string for the database (SQLite)
+            StringBuilder summary = new StringBuilder();
+            for (FoodItem item : bagList) {
+                summary.append(item.getName()).append(" x").append(item.getQuantity()).append(", ");
+            }
+
+            float billtotal = OrderBag.getInstance().getTotal();
+            String orderId = "NN" + (int)(Math.random() * 9000 + 1000);
+            //saving order in db
+            NoshDB db = new NoshDB(this);
+            boolean saved = db.insertOrder(orderId, summary.toString(), billtotal, phone);
+            if (saved)
+            {
+                dialog.dismiss();
+                OrderBag.getInstance().clearCart();
+                Intent intent = new Intent(CartActivity.this, OrderSummaryActivity.class);
+                intent.putExtra("total", total);
+                intent.putExtra("order_id", orderId);
+                intent.putExtra("items", summary.toString());
+                startActivity(intent);
+                finish();
+            }
+            else
+            {
+                Toast.makeText(this, "Error placing the order.Please Try again.", Toast.LENGTH_SHORT).show();
+            }
+        });
+        btnCancel.setOnClickListener(v -> dialog.dismiss());
+        dialog.show();
+    }
+}

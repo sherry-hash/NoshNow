@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:orientation="vertical"
+    android:layout_height="wrap_content"
+    android:padding="22dp">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        android:text="Enter your JazzCash number"
+        android:layout_marginBottom="16dp"/>
+
+    <EditText
+        android:id="@+id/paymentdialogue_phonenumber"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="03XX-XXXXXXX"
+        android:inputType="phone"
+        android:layout_marginBottom="16dp"/>
+
+    <!-- Row of two buttons aligned to the right side of the dialog -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="end">
+
+        <!-- Cancel button closes dialog without placing order -->
+        <Button
+            android:id="@+id/cancel_payment"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Cancel"
+            android:backgroundTint="#A74C3C"/>
+
+        <!-- Pay Now button confirms payment and places the order -->
+        <Button
+            android:id="@+id/confirm_payment"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Pay Now"
+            android:backgroundTint="#P74C3C"
+            android:textColor="@android:color/white"
+            android:layout_marginStart="8dp"/>
+    </LinearLayout>
+</LinearLayout>
