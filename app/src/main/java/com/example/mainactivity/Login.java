@@ -7,6 +7,8 @@ import android.widget.Button;
 import androidx.appcompat.app.AppCompatActivity;
 import android.widget.Toast;
 
+import com.example.mainactivity.Signup;
+
 
 //handling user login by saving the login credentials to shared preferences
 public class LoginActivity extends AppCompatActivity
@@ -21,6 +23,13 @@ public class LoginActivity extends AppCompatActivity
         Button btnlogin = findViewById(R.id.loginpress);
         Button btngoto_signup = findViewById(R.id.newuserclickhere);
         EditText etpassword= findViewById(R.id.loginpassword);
+
+        btngoto_signup.setOnClickListener(view ->{
+
+            //navigate to signup
+            startActivity(new Intent(LoginActivity.this, Signup.class));
+            finish();
+        });
 
         btnlogin.setOnClickListener(view -> {
             String password = etpassword.getText().toString().trim();
