@@ -43,5 +43,23 @@ public class CarrtManager {
     public ArrayList<FoodItem> getCartItems() {
         return bagList;
     }
+    //finding total price of all cart items
+    public float getTotal()
+    {
+        float totalprice = 0;
+        for (FoodItem item : bagList) {
+            totalprice += item.getPrice() * item.getQuantity();
+        }
+        return totalprice;
+    }
 
+    //ret item count individual
+    public int getItemCount() {
+        int count = 0;
+        for (FoodItem item : bagList)
+        {
+            count += item.getQuantity();
+        }
+        return count;
+    }
 }
