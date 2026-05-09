@@ -1,24 +1,38 @@
-package com.example.mainactivity;
+package com.example.noshnow;
 
 import android.os.Bundle;
-
-import androidx.activity.EdgeToEdge;
+import android.content.Intent;
+import android.widget.Button;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
+import android.widget.TextView;
 
-public class order_summary extends AppCompatActivity {
 
+//shows placed order details, summary and eta
+public class OrderSummaryActivity extends AppCompatActivity
+{
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        EdgeToEdge.enable(this);
         setContentView(R.layout.activity_order_summary);
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
-            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
-            return insets;
+
+        // retrive data here from cart through intents
+        String orderId = getIntent().getStringExtra("order_id");
+        double total = getIntent().getDoubleExtra("total", 0);
+        String items = getIntent().getStringExtra("items");
+
+        TextView tv_orderid_summary = findViewById(R.id.tv_orderid_atsummary);
+        TextView tv_items_atsummary = findViewById(R.id.tv_orderitems_summary);
+        TextView tv_total_atsummary = findViewById(R.id.tv_ordertotal_atsummary);
+        Button btnBackToMenu = findViewById(R.id.btnback_to_menu);
+        tv_orderid_summary.setText("Order #" + orderId);
+        tv_items_atsummary.setText("Items: " + items);
+        tv_total_atsummary.setText("Total: Rs. " + (int) total);
+
+        btnBackToMenu.setOnClickListener(view -> {
+            Intent i = new Intent(OrderSummaryActivity.this, MainActivity.class);
+            i.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+            startActivity(i);
+            finish();
         });
     }
 }
