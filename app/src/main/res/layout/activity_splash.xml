@@ -12,7 +12,6 @@
         android:layout_alignParentBottom="true"
         android:layout_centerInParent="true"
         android:src="@drawable/foodimg"
-        app:shapeAppearanceOverlay="@style/CircleImage"
         android:layout_marginBottom="20dp"/>
 
     <TextView

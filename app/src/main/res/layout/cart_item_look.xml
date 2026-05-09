@@ -38,7 +38,8 @@
                 android:layout_height="wrap_content"
                 android:textColor="#FF0000"
                 android:text="Rs/- 600"
-                android:layout_marginTop="5dp"
+                android:layout_marginTop="5dp">
+            </TextView>
         </LinearLayout>
         <Button
             android:id="@+id/decreasecount"
@@ -58,8 +59,8 @@
             android:textStyle="normal"
             android:textColor="@color/white"
             android:text="1"
-            android:padding="8dp"
-
+            android:padding="8dp">
+        </TextView>
         <Button
             android:id="@+id/increasecount"
             android:layout_width="34dp"
@@ -68,7 +69,8 @@
             android:textStyle="bold"
             android:padding="0dp"
             android:textColor="@color/white"
-            ></Button>
+            >
+        </Button>
 
     </LinearLayout>
 </androidx.cardview.widget.CardView>
