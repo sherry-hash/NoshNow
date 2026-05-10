@@ -29,7 +29,7 @@ public class fooditemDetails {
     {
         return fiquantity;
     }
-    public int getfiImageResId()
+    public int getfiImageId()
     {
         return fiimageid;
     }
